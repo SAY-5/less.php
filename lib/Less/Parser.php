@@ -1092,8 +1092,10 @@ class Less_Parser {
 				}
 				$result = $this->$method();
 				if ( $result ) {
-					$result->index = $i + $currentIndex;
-					$result->currentFileInfo = $fileInfo;
+					if ( is_object( $result ) ) {
+						$result->index = $i + $currentIndex;
+						$result->currentFileInfo = $fileInfo;
+					}
 					$returnNodes[] = $result;
 				} else {
 					$returnNodes[] = null;
